@@ -1,0 +1,56 @@
+# Salah
+
+A macOS menu bar app that shows the next prayer, its time and the time left, with a hadith on the virtue of prayer.
+
+```
+🌙 Maghrib 4:59 · 1h 13m left
+```
+
+## Features
+
+- Next prayer, its time and the time left in the menu bar
+- Daily prayer times with the next prayer highlighted
+- A hadith with its source, matched to the upcoming prayer, with a shuffle button
+- A notification at every prayer time
+- Automatic location, or a manual city and country
+- Calculation methods: Egyptian General Authority, Umm al-Qura, Muslim World League, ISNA, Karachi, Diyanet
+- Launch at login
+
+## Requirements
+
+- macOS 15 or later
+- Xcode or the Swift 5.9+ toolchain
+
+## Install
+
+```sh
+git clone https://github.com/FathyMuhamed/salah.git
+cd salah
+./build.sh
+```
+
+`build.sh` builds the app, installs it to `~/Applications/Salah.app`, and launches it. Allow notifications when macOS asks.
+
+## Use
+
+- Click the menu bar item to see all prayer times and the hadith.
+- Click the gear icon to set location, calculation method, notifications and launch at login.
+- Quit from the popover.
+
+Test a notification:
+
+```sh
+~/Applications/Salah.app/Contents/MacOS/Salah --test-notification
+```
+
+## Data
+
+- Prayer times: [Aladhan API](https://aladhan.com/prayer-times-api)
+- Location: IP lookup through [ipwho.is](https://ipwho.is), only when "Detect location" is on
+
+## Customize
+
+- Hadiths: `Sources/Salah/Models/Virtue.swift`
+- Icon: edit `Tools/make-icon.swift`, then regenerate `Resources/AppIcon.icns`
+
+Please verify the hadith wording and citations before relying on them.
