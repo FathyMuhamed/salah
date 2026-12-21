@@ -55,4 +55,4 @@ Test a notification:
 - UI strings: `Sources/Salah/Models/Language.swift`
 - Icon: edit `Tools/make-icon.swift`, then regenerate `Resources/AppIcon.icns`
 
-Please verify the hadith wording and citations before relying on them.
+Hadith wording was checked against the Arabic and English texts of the [hadith-api](https://github.com/fawazahmed0/hadith-api) dataset. Gradings differ between scholars for some narrations (for example Nasa'i 465).
