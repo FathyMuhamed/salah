@@ -2,9 +2,7 @@
 
 A macOS menu bar app that shows the next prayer, its time and the time left, with a hadith on the virtue of prayer.
 
-```
-🌙 Maghrib 4:59 · 1h 13m left
-```
+<img src="docs/screenshot.png" alt="Salah popover" width="320">
 
 ## Features
 
