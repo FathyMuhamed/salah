@@ -2,6 +2,8 @@
 
 A macOS menu bar app that shows the next prayer, its time and the time left, with a hadith on the virtue of prayer.
 
+<img src="docs/menubar.png" alt="Salah menu bar label" height="30">
+
 <img src="docs/screenshot.png" alt="Salah popover" width="320">
 
 ## Features
