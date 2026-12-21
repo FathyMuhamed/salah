@@ -17,7 +17,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     private func sendTest() {
         let content = UNMutableNotificationContent()
         content.title = "Asr \(Prayer.asr.arabic)"
-        content.body = Virtue.pick(for: .asr, shift: 0).text
+        content.body = Virtue.pick(for: .asr, shift: 0).text(Language.stored)
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "test", content: content, trigger: trigger))
@@ -31,10 +31,11 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         var upcoming = times.filter { $0.key.isObligatory }.map { ($0.key, $0.value) }
         if let tomorrowFajr { upcoming.append((.fajr, tomorrowFajr)) }
         let now = Date()
+        let language = Language.stored
         for (prayer, date) in upcoming where date > now {
             let content = UNMutableNotificationContent()
-            content.title = "\(prayer.rawValue) \(prayer.arabic)"
-            content.body = Virtue.pick(for: prayer, shift: 0).text
+            content.title = language.isArabic ? prayer.arabic : "\(prayer.rawValue) \(prayer.arabic)"
+            content.body = Virtue.pick(for: prayer, shift: 0).text(language)
             content.sound = .default
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: date.timeIntervalSince(now), repeats: false)
             center.add(UNNotificationRequest(identifier: "\(prayer.rawValue)-\(Int(date.timeIntervalSince1970))", content: content, trigger: trigger))

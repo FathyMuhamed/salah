@@ -7,36 +7,41 @@ struct SettingsView: View {
     @AppStorage("country") private var country = ""
     @AppStorage("notify") private var notify = true
     @AppStorage("method") private var method = 5
+    @AppStorage("language") private var languageRaw = Language.systemDefault.rawValue
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     let onDone: () -> Void
 
-    private let methods: [(Int, String)] = [
-        (5, "Egyptian General Authority"),
-        (4, "Umm al-Qura, Makkah"),
-        (3, "Muslim World League"),
-        (2, "ISNA"),
-        (1, "Karachi"),
-        (13, "Diyanet, Turkey"),
+    private let methods: [(id: Int, en: String, ar: String)] = [
+        (5, "Egyptian General Authority", "الهيئة المصرية العامة للمساحة"),
+        (4, "Umm al-Qura, Makkah", "أم القرى، مكة المكرمة"),
+        (3, "Muslim World League", "رابطة العالم الإسلامي"),
+        (2, "ISNA", "أمريكا الشمالية (ISNA)"),
+        (1, "Karachi", "كراتشي"),
+        (13, "Diyanet, Turkey", "ديانت، تركيا"),
     ]
 
     var body: some View {
+        let language = Language(rawValue: languageRaw) ?? .english
         VStack(alignment: .leading, spacing: 12) {
-            Toggle("Detect location", isOn: $auto)
+            Picker(language.languageTitle, selection: $languageRaw) {
+                ForEach(Language.allCases) { Text($0.title).tag($0.rawValue) }
+            }
+            Toggle(language.detectLocation, isOn: $auto)
             if !auto {
-                TextField("City", text: $city)
-                TextField("Country", text: $country)
+                TextField(language.city, text: $city)
+                TextField(language.country, text: $country)
             }
-            Picker("Method", selection: $method) {
-                ForEach(methods, id: \.0) { Text($0.1).tag($0.0) }
+            Picker(language.method, selection: $method) {
+                ForEach(methods, id: \.id) { Text(language.isArabic ? $0.ar : $0.en).tag($0.id) }
             }
-            Toggle("Notifications", isOn: $notify)
-            Toggle("Launch at login", isOn: $launchAtLogin)
+            Toggle(language.notifications, isOn: $notify)
+            Toggle(language.launchAtLogin, isOn: $launchAtLogin)
                 .onChange(of: launchAtLogin) { _, enabled in
                     if enabled { try? SMAppService.mainApp.register() } else { try? SMAppService.mainApp.unregister() }
                 }
             HStack {
                 Spacer()
-                Button("Done", action: onDone).keyboardShortcut(.defaultAction)
+                Button(language.done, action: onDone).keyboardShortcut(.defaultAction)
             }
         }
     }

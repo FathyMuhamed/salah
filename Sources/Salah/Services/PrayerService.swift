@@ -33,10 +33,9 @@ final class PrayerService {
         return nil
     }
 
-    var remaining: String {
-        guard let next else { return "" }
-        let minutes = max(0, Int(next.date.timeIntervalSince(now) / 60) + 1)
-        return minutes >= 60 ? "\(minutes / 60)h \(minutes % 60)m" : "\(minutes)m"
+    var remainingMinutes: Int {
+        guard let next else { return 0 }
+        return max(0, Int(next.date.timeIntervalSince(now) / 60) + 1)
     }
 
     private func tick() {
@@ -72,8 +71,9 @@ final class PrayerService {
             items.append(.init(name: "method", value: String(method)))
             let today = Date()
             let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: today) ?? today
-            async let todayRequest = fetchDay(today, path: path, items: items)
-            async let tomorrowRequest = fetchDay(tomorrow, path: path, items: items)
+            let finalPath = path, finalItems = items
+            async let todayRequest = fetchDay(today, path: finalPath, items: finalItems)
+            async let tomorrowRequest = fetchDay(tomorrow, path: finalPath, items: finalItems)
             let (todayTimes, tomorrowTimes) = try await (todayRequest, tomorrowRequest)
             times = todayTimes
             tomorrowFajr = tomorrowTimes[.fajr]

@@ -14,6 +14,7 @@ A macOS menu bar app that shows the next prayer, its time and the time left, wit
 - A notification at every prayer time
 - Automatic location, or a manual city and country
 - Calculation methods: Egyptian General Authority, Umm al-Qura, Muslim World League, ISNA, Karachi, Diyanet
+- English and Arabic (RTL layout, Arabic-Indic digits, Arabic hadith text); defaults to your system language
 - Launch at login
 
 ## Requirements
@@ -34,7 +35,7 @@ cd salah
 ## Use
 
 - Click the menu bar item to see all prayer times and the hadith.
-- Click the gear icon to set location, calculation method, notifications and launch at login.
+- Click the gear icon to set language, location, calculation method, notifications and launch at login.
 - Quit from the popover.
 
 Test a notification:
@@ -50,7 +51,8 @@ Test a notification:
 
 ## Customize
 
-- Hadiths: `Sources/Salah/Models/Virtue.swift`
+- Hadiths (English and Arabic): `Sources/Salah/Models/Virtue.swift`
+- UI strings: `Sources/Salah/Models/Language.swift`
 - Icon: edit `Tools/make-icon.swift`, then regenerate `Resources/AppIcon.icns`
 
 Please verify the hadith wording and citations before relying on them.

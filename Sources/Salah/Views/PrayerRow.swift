@@ -2,16 +2,19 @@ import SwiftUI
 
 struct PrayerRow: View {
     let prayer: Prayer
+    let language: Language
     let time: Date?
     let isNext: Bool
     let isPast: Bool
 
     var body: some View {
         HStack {
-            Text(prayer.rawValue).fontWeight(isNext ? .semibold : .regular)
-            Text(prayer.arabic).foregroundStyle(.secondary)
+            Text(language.name(prayer)).fontWeight(isNext ? .semibold : .regular)
+            if !language.isArabic {
+                Text(prayer.arabic).foregroundStyle(.secondary)
+            }
             Spacer()
-            Text(time?.formatted(date: .omitted, time: .shortened) ?? "–")
+            Text(time.map(language.time) ?? "–")
                 .monospacedDigit()
         }
         .padding(.horizontal, 10)

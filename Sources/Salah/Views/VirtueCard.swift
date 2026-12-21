@@ -2,15 +2,16 @@ import SwiftUI
 
 struct VirtueCard: View {
     let virtue: Virtue
+    let language: Language
     let onShuffle: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(virtue.text)
+            Text(virtue.text(language))
                 .font(.callout)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
-                Text(virtue.source).font(.caption).foregroundStyle(.secondary)
+                Text(virtue.sourceText(language)).font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 Button(action: onShuffle) { Image(systemName: "arrow.triangle.2.circlepath") }
                     .buttonStyle(.plain)
