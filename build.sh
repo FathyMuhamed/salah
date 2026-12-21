@@ -1,7 +1,8 @@
 #!/bin/sh
 set -e
 cd "$(dirname "$0")"
-swift build -c release
+swift build -c release -Xswiftc -Osize
+strip -x .build/release/Salah
 APP="$HOME/Applications/Salah.app"
 pkill -x Salah 2>/dev/null || true
 rm -rf "$APP"

@@ -17,9 +17,12 @@ final class PrayerService {
     init() {
         Notifier.shared.setup()
         Task { await load() }
-        timer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
+        let timer = Timer(timeInterval: 30, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
         }
+        timer.tolerance = 10
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
     }
 
     var next: (prayer: Prayer, date: Date)? {
@@ -37,7 +40,10 @@ final class PrayerService {
     }
 
     private func tick() {
-        now = Date()
+        let current = Date()
+        if Calendar.current.component(.minute, from: current) != Calendar.current.component(.minute, from: now) || current.timeIntervalSince(now) > 90 {
+            now = current
+        }
         let stale = loadedAt.map { !Calendar.current.isDate($0, inSameDayAs: now) } ?? true
         if stale && now.timeIntervalSince(lastAttempt) > 60 { Task { await load() } }
     }
@@ -66,8 +72,9 @@ final class PrayerService {
             items.append(.init(name: "method", value: String(method)))
             let today = Date()
             let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: today) ?? today
-            let todayTimes = try await fetchDay(today, path: path, items: items)
-            let tomorrowTimes = try await fetchDay(tomorrow, path: path, items: items)
+            async let todayRequest = fetchDay(today, path: path, items: items)
+            async let tomorrowRequest = fetchDay(tomorrow, path: path, items: items)
+            let (todayTimes, tomorrowTimes) = try await (todayRequest, tomorrowRequest)
             times = todayTimes
             tomorrowFajr = tomorrowTimes[.fajr]
             loadedAt = today
