@@ -47,8 +47,13 @@ enum Language: String, CaseIterable, Identifiable {
         date.formatted(.dateTime.hour().minute().locale(locale))
     }
 
-    func label(_ prayer: Prayer, date: Date, minutes: Int) -> String {
-        "\(name(prayer)) \(clock(date)) · \(isArabic ? "باقي" : "")\(isArabic ? " " : "")\(duration(minutes: minutes))\(isArabic ? "" : " left")"
+    func label(_ prayer: Prayer, date: Date, minutes: Int, style: LabelStyle) -> String? {
+        let tail = "\(clock(date)) · \(duration(minutes: minutes))"
+        switch style {
+        case .full: return "\(name(prayer)) \(tail)"
+        case .compact: return tail
+        case .icon: return nil
+        }
     }
 
     func countdown(_ prayer: Prayer, minutes: Int) -> String {
@@ -64,5 +69,6 @@ enum Language: String, CaseIterable, Identifiable {
     var method: String { isArabic ? "طريقة الحساب" : "Method" }
     var notifications: String { isArabic ? "التنبيهات" : "Notifications" }
     var launchAtLogin: String { isArabic ? "التشغيل عند الدخول" : "Launch at login" }
+    var labelTitle: String { isArabic ? "الشريط العلوي" : "Label" }
     var languageTitle: String { isArabic ? "اللغة" : "Language" }
 }

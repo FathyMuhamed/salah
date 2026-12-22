@@ -6,6 +6,7 @@ struct SettingsView: View {
     @AppStorage("city") private var city = ""
     @AppStorage("country") private var country = ""
     @AppStorage("notify") private var notify = true
+    @AppStorage("labelStyle") private var styleRaw = LabelStyle.full.rawValue
     @AppStorage("method") private var method = 5
     @AppStorage("language") private var languageRaw = Language.systemDefault.rawValue
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
@@ -25,6 +26,9 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 12) {
             Picker(language.languageTitle, selection: $languageRaw) {
                 ForEach(Language.allCases) { Text($0.title).tag($0.rawValue) }
+            }
+            Picker(language.labelTitle, selection: $styleRaw) {
+                ForEach(LabelStyle.allCases) { Text($0.title(language)).tag($0.rawValue) }
             }
             Toggle(language.detectLocation, isOn: $auto)
             if !auto {
